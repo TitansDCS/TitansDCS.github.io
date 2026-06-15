@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surpass 超越講義 - Book 1 Lesson 1 (Review - Elementary Level)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Noto Sans TC, Caveat (for hand-written style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+  <!-- MathJax for LaTeX Support -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans TC', 'sans-serif'],
+            hand: ['Caveat', 'cursive', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 螢幕預覽模式 - 模擬 A4 紙張 */
+    body {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+    
+    .page-sheet {
+      background: white;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 18mm;
+      margin: 25px auto;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      position: relative;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 學生手寫填空底線 */
+    .blank {
+      display: inline-block;
+      min-width: 90px;
+      border-bottom: 2px solid #64748b;
+      margin: 0 4px;
+      text-align: center;
+      font-weight: 700;
+      vertical-align: bottom;
+      transition: all 0.3s ease;
+    }
+
+    /* 列印友善設定 (A4) - 精準固定頁尾至實體紙張底部 */
+    @page {
+      size: A4;
+      margin: 0; /* 讓紙張畫布由page-sheet控制 */
+    }
+
+    @media print {
+      /* 強制保留所有背景色與文字色彩 */
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        color: #334155 !important;
+        font-size: 11pt;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      
+      .no-print {
+        display: none !important;
+      }
+      
+      .page-sheet {
+        width: 210mm !important;
+        height: 297mm !important; /* 強制每一頁鎖定A4實體高度 */
+        min-height: 297mm !important;
+        max-height: 297mm !important;
+        padding-top: 15mm !important;
+        padding-left: 15mm !important;
+        padding-right: 15mm !important;
+        padding-bottom: 22mm !important; /* 留出安全邊距，防內容與絕對定位頁尾重疊 */
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-after: always !important;
+        page-break-inside: avoid !important;
+        position: relative !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important; /* 避免極小的溢出引發空白多頁的問題 */
+        background: white !important;
+      }
+
+      /* 避免最後一頁後方多出一張全空白頁 */
+      .page-sheet:last-of-type {
+        page-break-after: avoid !important;
+      }
+
+      footer {
+        position: absolute !important;
+        bottom: 12mm !important; /* 完美固定在實體 A4 底端 */
+        left: 15mm !important;
+        right: 15mm !important;
+        border-top: 1px solid #cbd5e1 !important;
+        padding-top: 2mm !important;
+        background: white !important;
+      }
+
+      /* 在列印時強制啟用多欄格線佈局，避免其在列印引擎中退化為垂直單欄而造成嚴重跨頁溢出 */
+      .grid {
+        display: grid !important;
+      }
+      .grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+      .grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+      .md\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .md\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+      .md\:grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+      .sm\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+      .md\:col-span-2 {
+        grid-column: span 2 / span 2 !important;
+      }
+      .md\:col-span-1 {
+        grid-column: span 1 / span 1 !important;
+      }
+
+      .vocab-card, .table-row, .card-block, tr, td, tbody {
+        page-break-inside: avoid !important;
+      }
+      h1, h2, h3, h4 {
+        page-break-after: avoid !important;
+      }
+    }
+    
+    /* 水印效果 */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(16, 185, 129, 0.02);
+      pointer-events: none;
+      white-space: nowrap;
+      user-select: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- 頂部導航控制欄 (螢幕可見，列印隱藏) -->
+  <div class="no-print bg-slate-900 text-white sticky top-0 z-50 px-6 py-4 shadow-lg flex flex-col md:flex-row justify-between items-center border-b border-slate-800 gap-4">
+    <div class="flex items-center space-x-3">
+      <!-- 森林與語彙徽章 -->
+      <div class="bg-emerald-600 p-2 rounded-lg text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <div>
+        <div class="font-black text-xl tracking-wider text-emerald-400">Surpass 超越講義</div>
+        <div class="text-xs text-slate-400 font-medium">揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</div>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-4">
+      <!-- 學生/教師模式切換 -->
+      <div class="bg-slate-800 p-1 rounded-xl flex space-x-1 border border-slate-700">
+        <button id="btn-student" onclick="toggleMode('student')" class="px-4 py-2 rounded-lg text-sm font-bold transition-all bg-emerald-500 text-white shadow-sm">
+          學生學習版 (Blanks)
+        </button>
+        <button id="btn-teacher" onclick="toggleMode('teacher')" class="px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white">
+          教師解答版 (Keys)
+        </button>
+      </div>
+      <!-- 列印 A4 講義 -->
+      <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-lg text-sm font-bold shadow transition flex items-center space-x-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        <span>列印講義 (Print)</span>
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <!-- 講義頂部標題與學生資訊 -->
+    <header class="border-b-4 border-emerald-600 pb-3 mb-4">
+      <div class="flex justify-between items-start">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-3xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <div class="text-right border border-emerald-100 bg-emerald-50/50 p-2 rounded-lg text-xs space-y-1 text-slate-600 min-w-[200px]">
+          <div>班級 (Class): <span class="border-b border-slate-400 inline-block w-20"></span></div>
+          <div>座號 (No.): <span class="border-b border-slate-400 inline-block w-20"></span></div>
+          <div>姓名 (Name): <span class="border-b border-slate-400 inline-block w-20"></span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Section A: beV -->
+      <section class="card-block">
+        <h3 class="text-xl font-bold text-emerald-800 mb-2 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-7 h-7 rounded-full inline-flex items-center justify-center mr-2 text-sm">A</span>
+          beV (Be 變化的規則)
+        </h3>
+        
+        <!-- beV 表格 -->
+        <div class="overflow-x-auto mb-3">
+          <table class="w-full border-collapse border border-slate-300 rounded-lg overflow-hidden shadow-sm text-sm">
+            <thead>
+              <tr class="bg-emerald-900 text-white text-center">
+                <th class="py-1.5 px-2 border border-slate-300 w-1/3">人稱</th>
+                <th class="py-1.5 px-2 border border-slate-300 w-1/3">單數</th>
+                <th class="py-1.5 px-2 border border-slate-300 w-1/3">複數（們）</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-700 text-center font-medium">
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-1.5 px-2 border border-slate-300 bg-slate-50 font-bold">第一人稱（我）</td>
+                <td class="py-1.5 px-2 border border-slate-300">
+                  <span class="blank w-24 text-red-600 font-hand text-xl" data-answer="am (I)"></span>
+                </td>
+                <td class="py-1.5 px-2 border border-slate-300">
+                  <span class="blank w-24 text-red-600 font-hand text-xl" data-answer="are (we)"></span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-1.5 px-2 border border-slate-300 bg-slate-50 font-bold">第二人稱（你）</td>
+                <td class="py-1.5 px-2 border border-slate-300">
+                  <span class="blank w-24 text-red-600 font-hand text-xl" data-answer="are (you)"></span>
+                </td>
+                <td class="py-1.5 px-2 border border-slate-300">
+                  <span class="blank w-24 text-red-600 font-hand text-xl" data-answer="are (you)"></span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-1.5 px-2 border border-slate-300 bg-slate-50 font-bold">第三人稱（他）</td>
+                <td class="py-1.5 px-2 border border-slate-300">
+                  <span class="blank w-28 text-red-600 font-hand text-xl" data-answer="is (he/she/it)"></span>
+                </td>
+                <td class="py-1.5 px-2 border border-slate-300">
+                  <span class="blank w-24 text-red-600 font-hand text-xl" data-answer="are (they)"></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-slate-600 bg-yellow-50 py-1.5 px-3 rounded-lg border-l-4 border-yellow-400 text-xs">
+          💡 口訣：我講話，你聽話，你我以外都是他（她牠它祂）。
+        </p>
+      </section>
+
+      <!-- 人稱代名詞所有格、受格表 -->
+      <section class="card-block">
+        <h3 class="text-base font-bold text-slate-800 mb-2 flex items-center">
+          <svg class="w-4 h-4 mr-1.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+          人稱代名詞三格變化表
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-slate-300 text-center text-xs font-medium">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="py-1 px-1.5 border border-slate-300 w-1/4">中文</th>
+                <th class="py-1 px-1.5 border border-slate-300 w-1/4">主格 (S)</th>
+                <th class="py-1 px-1.5 border border-slate-300 w-1/4">所有格 (Poss.)</th>
+                <th class="py-1 px-1.5 border border-slate-300 w-1/4">受格 (O)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="py-1 px-1.5 border border-slate-300 bg-slate-50 font-bold">我</td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="I"></span></td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="my"></span></td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="me"></span></td>
+              </tr>
+              <tr>
+                <td class="py-1 px-1.5 border border-slate-300 bg-slate-50 font-bold">你</td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="you"></span></td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="your"></span></td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="you"></span></td>
+              </tr>
+              <tr>
+                <td class="py-1 px-1.5 border border-slate-300 bg-slate-50 font-bold">他/她/它</td>
+                <td class="py-1.5 px-2 border border-slate-300"><span class="blank w-24 text-red-600 font-hand text-base" data-answer="he / she / it"></span></td>
+                <td class="py-1.5 px-2 border border-slate-300"><span class="blank w-24 text-red-600 font-hand text-base" data-answer="his / her / its"></span></td>
+                <td class="py-1.5 px-2 border border-slate-300"><span class="blank w-24 text-red-600 font-hand text-base" data-answer="him / her / it"></span></td>
+              </tr>
+              <tr class="bg-slate-50"><td colspan="4" class="py-0.5 border border-slate-300 font-bold text-slate-500 text-[10px]">複數形式 (Plural)</td></tr>
+              <tr>
+                <td class="py-1 px-1.5 border border-slate-300 bg-slate-50 font-bold">我們</td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="we"></span></td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="our"></span></td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="us"></span></td>
+              </tr>
+              <tr>
+                <td class="py-1 px-1.5 border border-slate-300 bg-slate-50 font-bold">你們</td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="you"></span></td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="your"></span></td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="you"></span></td>
+              </tr>
+              <tr>
+                <td class="py-1 px-1.5 border border-slate-300 bg-slate-50 font-bold">他們</td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="they"></span></td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="their"></span></td>
+                <td class="py-1 px-1.5 border border-slate-300"><span class="blank w-16 text-red-600 font-hand text-base" data-answer="them"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section B: 代名詞格序規則 -->
+      <section class="card-block">
+        <h3 class="text-xl font-bold text-emerald-800 mb-2 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-7 h-7 rounded-full inline-flex items-center justify-center mr-2 text-sm">B</span>
+          代名詞格序規則
+        </h3>
+        <p class="text-slate-700 font-medium mb-2 text-xs">多個人稱並列時的排列順序：</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl">
+            <span class="font-bold text-blue-900 block mb-1 text-xs">⭐ 尊人卑己 (單數人稱並列)</span>
+            <p class="text-slate-600 text-[11px]">單數的「你、他、我」並列時，順序為：<span class="font-bold text-blue-800">二 ➔ 三 ➔ 一</span></p>
+            <p class="text-emerald-700 text-[10px] mt-0.5 font-semibold">例：You, he, and I are good friends.</p>
+          </div>
+          <div class="p-3 bg-indigo-50 border border-indigo-200 rounded-xl">
+            <span class="font-bold text-indigo-900 block mb-1 text-xs">⭐ 己群優先 (複數人稱並列)</span>
+            <p class="text-slate-600 text-[11px]">複數的「我們、你們、他們」並列時，順序為：<span class="font-bold text-indigo-800">一 ➔ 二 ➔ 三</span></p>
+            <p class="text-emerald-700 text-[10px] mt-0.5 font-semibold">例：We, you, and they will join the team.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-4">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 1</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-6 flex-grow">
+      <!-- Section C: 肯/否/問 -->
+      <section class="card-block">
+        <h3 class="text-2xl font-bold text-emerald-800 mb-4 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-8 h-8 rounded-full inline-flex items-center justify-center mr-3 text-base">C</span>
+          肯 / 否 / 問（句型三合一與答句人稱轉換）
+        </h3>
+        <p class="text-slate-600 text-sm mb-4">掌握「你問我答、我問你答、他問他答」的應答基本原則，並練習以下句型變化：</p>
+        
+        <div class="space-y-4">
+          <!-- 句型1 -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <span class="font-bold text-slate-800 text-sm block mb-2">💡 主詞為 "I" / "You" 關係變換：</span>
+            <ul class="space-y-1.5 text-sm text-slate-700 pl-4 list-disc">
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【肯定句】</span>I am a teacher.</li>
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【否定句】</span>I am not a teacher.</li>
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【疑問句】</span>Am I a teacher?</li>
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【否疑句】</span>Am I not a teacher? / Aren't I a teacher?</li>
+            </ul>
+          </div>
+
+          <!-- 句型2 -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <span class="font-bold text-slate-800 text-sm block mb-2">💡 主詞為 "He" 的變換：</span>
+            <ul class="space-y-1.5 text-sm text-slate-700 pl-4 list-disc">
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【肯定句】</span>He is happy.</li>
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【否定句】</span>He is not happy.</li>
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【疑問句】</span>Is he happy?</li>
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【否疑句】</span>Isn't he happy?</li>
+            </ul>
+          </div>
+
+          <!-- 句型3 -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <span class="font-bold text-slate-800 text-sm block mb-2">💡 主詞為 "You (複數)" 的變換：</span>
+            <ul class="space-y-1.5 text-sm text-slate-700 pl-4 list-disc">
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【肯定句】</span>You are students.</li>
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【否定句】</span>You are not students.</li>
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【疑問句】</span>Are you students?</li>
+              <li><span class="font-bold text-slate-500 w-20 inline-block">【否疑句】</span>Aren't you students?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 2</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Section D: 數字系統 -->
+      <section class="card-block">
+        <h3 class="text-2xl font-bold text-emerald-800 mb-3 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-8 h-8 rounded-full inline-flex items-center justify-center mr-3 text-base">D</span>
+          數字系統 (Number System)
+        </h3>
+        <p class="text-slate-600 text-sm mb-4">熟練從基數到進位大數字的讀寫規則。請根據表格中指示的區域填入對應的英文單字：</p>
+        
+        <!-- 第一規則區 -->
+        <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 mb-4">
+          <span class="font-bold text-emerald-900 text-sm block mb-2">⭐ 第一規則區：基數 0 ～ 12 (完全不規則)</span>
+          <div class="grid grid-cols-4 gap-2 text-xs">
+            <div><span class="font-bold">0:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="zero"></span></div>
+            <div><span class="font-bold">1:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="one"></span></div>
+            <div><span class="font-bold">2:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="two"></span></div>
+            <div><span class="font-bold">3:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="three"></span></div>
+            <div><span class="font-bold">4:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="four"></span></div>
+            <div><span class="font-bold">5:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="five"></span></div>
+            <div><span class="font-bold">6:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="six"></span></div>
+            <div><span class="font-bold">7:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="seven"></span></div>
+            <div><span class="font-bold">8:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="eight"></span></div>
+            <div><span class="font-bold">9:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="nine"></span></div>
+            <div><span class="font-bold">10:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="ten"></span></div>
+            <div><span class="font-bold">11:</span> <span class="blank w-20 text-red-600 font-hand text-base" data-answer="eleven"></span></div>
+            <div class="col-span-2"><span class="font-bold">12:</span> <span class="blank w-24 text-red-600 font-hand text-base" data-answer="twelve"></span></div>
+          </div>
+        </div>
+
+        <!-- 第二、三規則區 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <!-- 第二規則區 -->
+          <div class="p-3 bg-blue-50 rounded-lg border border-blue-200">
+            <span class="font-bold text-blue-900 text-xs block mb-2">⭐ 第二規則區：13 ～ 19 (字尾 -teen)</span>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div><span class="font-bold">13:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="thirteen"></span></div>
+              <div><span class="font-bold">14:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="fourteen"></span></div>
+              <div><span class="font-bold">15:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="fifteen"></span></div>
+              <div><span class="font-bold">16:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="sixteen"></span></div>
+              <div><span class="font-bold">17:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="seventeen"></span></div>
+              <div><span class="font-bold">18:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="eighteen"></span></div>
+              <div class="col-span-2"><span class="font-bold">19:</span> <span class="blank w-28 text-red-600 font-hand text-sm" data-answer="nineteen"></span></div>
+            </div>
+          </div>
+
+          <!-- 第三規則區 -->
+          <div class="p-3 bg-indigo-50 rounded-lg border border-indigo-200">
+            <span class="font-bold text-indigo-900 text-xs block mb-2">⭐ 第三規則區：整十位 20 ～ 90 (字尾 -ty)</span>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div><span class="font-bold">20:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="twenty"></span></div>
+              <div><span class="font-bold">30:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="thirty"></span></div>
+              <div><span class="font-bold">40:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="forty"></span></div>
+              <div><span class="font-bold">50:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="fifty"></span></div>
+              <div><span class="font-bold">60:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="sixty"></span></div>
+              <div><span class="font-bold">70:</span> <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="seventy"></span></div>
+              <div><span class="font-bold">80:</span><span class="blank w-24 text-red-600 font-hand text-sm" data-answer="eighty"></span></div>
+              <div><span class="font-bold">90:</span><span class="blank w-24 text-red-600 font-hand text-sm" data-answer="ninety"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第四規則區 -->
+        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 mb-4 text-xs">
+          <span class="font-bold text-slate-800 text-xs block mb-1">⭐ 第四規則區：21～99 的非 10 倍數</span>
+          <p class="text-slate-500 mb-2">規則：【十位數（第三區）】 - 【個位數（第一區）】，中間必須加連字號（Hyphen）。</p>
+          <div class="grid grid-cols-3 gap-2">
+            <div><span class="font-bold">21:</span> <span class="blank w-28 text-red-600 font-hand text-xs" data-answer="twenty-one"></span></div>
+            <div><span class="font-bold">32:</span> <span class="blank w-28 text-red-600 font-hand text-xs" data-answer="thirty-two"></span></div>
+            <div><span class="font-bold">43:</span> <span class="blank w-28 text-red-600 font-hand text-xs" data-answer="forty-three"></span></div>
+            <div><span class="font-bold">54:</span> <span class="blank w-28 text-red-600 font-hand text-xs" data-answer="fifty-four"></span></div>
+            <div><span class="font-bold">65:</span> <span class="blank w-28 text-red-600 font-hand text-xs" data-answer="sixty-five"></span></div>
+            <div><span class="font-bold">76:</span> <span class="blank w-28 text-red-600 font-hand text-xs" data-answer="seventy-six"></span></div>
+            <div><span class="font-bold">87:</span> <span class="blank w-28 text-red-600 font-hand text-xs" data-answer="eighty-seven"></span></div>
+            <div><span class="font-bold">98:</span> <span class="blank w-28 text-red-600 font-hand text-xs" data-answer="ninety-eight"></span></div>
+            <div><span class="font-bold">29:</span> <span class="blank w-28 text-red-600 font-hand text-xs" data-answer="twenty-nine"></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 3</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">揚森英語</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- 第五、六規則區：大數字位與讀音 -->
+      <section class="card-block">
+        <h3 class="text-lg font-bold text-emerald-800 mb-3 flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          Fifth & Sixth Rules: Large Numbers and Latin Prefixes
+        </h3>
+        
+        <div class="overflow-x-auto mb-4">
+          <table class="w-full border-collapse border border-slate-300 text-center text-xs font-medium">
+            <thead>
+              <tr class="bg-emerald-900 text-white">
+                <th class="p-2 border border-slate-300 w-1/4">阿拉伯數字</th>
+                <th class="p-2 border border-slate-300 w-1/4">中文讀法</th>
+                <th class="p-2 border border-slate-300 w-2/4">英文對應讀法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-2 border border-slate-300 font-mono">100</td>
+                <td class="p-2 border border-slate-300">百</td>
+                <td class="p-2 border border-slate-300 text-left pl-4 font-bold text-emerald-700">hundred</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-mono">1,000</td>
+                <td class="p-2 border border-slate-300">千</td>
+                <td class="p-2 border border-slate-300 text-left pl-4 font-bold text-emerald-700">thousand <span class="text-slate-400 font-normal">(k, kilo)</span></td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-mono">10,000</td>
+                <td class="p-2 border border-slate-300">萬</td>
+                <td class="p-2 border border-slate-300 text-left pl-4">ten thousand</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-mono">100,000</td>
+                <td class="p-2 border border-slate-300">十萬</td>
+                <td class="p-2 border border-slate-300 text-left pl-4">one hundred thousand</td>
+              </tr>
+              <tr class="bg-emerald-50/50">
+                <td class="p-2 border border-slate-300 font-mono">1,000,000</td>
+                <td class="p-2 border border-slate-300 font-bold">百萬</td>
+                <td class="p-2 border border-slate-300 text-left pl-4 font-bold text-emerald-700">million</td>
+              </tr>
+              <tr class="bg-emerald-50/50">
+                <td class="p-2 border border-slate-300 font-mono">1,000,000,000</td>
+                <td class="p-2 border border-slate-300 font-bold">十億</td>
+                <td class="p-2 border border-slate-300 text-left pl-4 font-bold text-emerald-700">billion <span class="text-slate-400 font-normal">(bi + million)</span></td>
+              </tr>
+              <tr class="bg-emerald-50/50">
+                <td class="p-2 border border-slate-300 font-mono">1,000,000,000,000</td>
+                <td class="p-2 border border-slate-300 font-bold">兆</td>
+                <td class="p-2 border border-slate-300 text-left pl-4 font-bold text-emerald-700">trillion <span class="text-slate-400 font-normal">(tri + million)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 拉丁字根首碼與超大數挑戰 -->
+        <h3 class="text-sm font-bold text-slate-800 mb-2">⭐ 進階擴充：拉丁文大數字前綴挑戰</h3>
+        <p class="text-slate-500 text-[11px] mb-3">請試著填寫對應的英文百萬進位大數字名稱：</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- 拉丁表格 -->
+          <div class="md:col-span-2 overflow-x-auto">
+            <table class="w-full border-collapse border border-slate-300 text-center text-xs font-medium">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-2 border border-slate-300">中文單位</th>
+                  <th class="p-2 border border-slate-300">英文寫法（對應拉丁前綴）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="p-2 border border-slate-300 bg-slate-50">一千兆 ($10^{15}$)</td>
+                  <td class="p-2 border border-slate-300"><span class="blank w-36 text-red-600 font-hand text-sm" data-answer="quadrillion"></span></td>
+                </tr>
+                <tr>
+                  <td class="p-2 border border-slate-300 bg-slate-50">一百京 ($10^{18}$)</td>
+                  <td class="p-2 border border-slate-300"><span class="blank w-36 text-red-600 font-hand text-sm" data-answer="quintillion"></span></td>
+                </tr>
+                <tr>
+                  <td class="p-2 border border-slate-300 bg-slate-50">十垓（ㄍㄞ） ($10^{21}$)</td>
+                  <td class="p-2 border border-slate-300"><span class="blank w-36 text-red-600 font-hand text-sm" data-answer="sextillion"></span></td>
+                </tr>
+                <tr>
+                  <td class="p-2 border border-slate-300 bg-slate-50">一秭（ㄗˇ） ($10^{24}$)</td>
+                  <td class="p-2 border border-slate-300"><span class="blank w-36 text-red-600 font-hand text-sm" data-answer="septillion"></span></td>
+                </tr>
+                <tr>
+                  <td class="p-2 border border-slate-300 bg-slate-50">一千秭 ($10^{27}$)</td>
+                  <td class="p-2 border border-slate-300"><span class="blank w-36 text-red-600 font-hand text-sm" data-answer="octillion"></span></td>
+                </tr>
+                <tr>
+                  <td class="p-2 border border-slate-300 bg-slate-50">一百穰（ㄖㄤˊ） ($10^{30}$)</td>
+                  <td class="p-2 border border-slate-300"><span class="blank w-36 text-red-600 font-hand text-sm" data-answer="nonillion"></span></td>
+                </tr>
+                <tr>
+                  <td class="p-2 border border-slate-300 bg-slate-50">十溝 ($10^{33}$)</td>
+                  <td class="p-2 border border-slate-300"><span class="blank w-36 text-red-600 font-hand text-sm" data-answer="decillion"></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- 圖片1.png -->
+          <div class="md:col-span-1 border border-dashed border-slate-200 bg-white rounded-xl p-3 flex flex-col items-center justify-center">
+            <img src="./圖片1.png" alt="Latin Prefixes" class="object-contain max-h-[190px]" onerror="handleImageError(this)">
+          </div>
+        </div>
+
+        <p class="text-slate-600 bg-yellow-50 p-2.5 rounded border-l-4 border-yellow-400 text-[10px] mt-2">
+          💡 <b>BTW:</b> 口語上想要形容「大到數不清、大到哭」的誇張數量時，可以用：<b>zillion, kazillion, gazillion, jillion, kajillion</b>。
+        </p>
+
+        <!-- 石內卜連三張圖 -->
+        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl mt-3">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="border border-dashed border-slate-200 bg-white rounded-lg p-2 text-center flex flex-col justify-center">
+              <img src="./圖片2.png" alt="Snape React 1" class="object-contain max-h-[110px] mx-auto" onerror="handleImageError(this)">
+            </div>
+            <div class="border border-dashed border-slate-200 bg-white rounded-lg p-2 text-center flex flex-col justify-center">
+              <img src="./圖片3.png" alt="Snape React 2" class="object-contain max-h-[110px] mx-auto" onerror="handleImageError(this)">
+            </div>
+            <div class="border border-dashed border-slate-200 bg-white rounded-lg p-2 text-center flex flex-col justify-center">
+              <img src="./圖片4.png" alt="Snape React 3" class="object-contain max-h-[110px] mx-auto" onerror="handleImageError(this)">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 4</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 5 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Section E: Vocabulary (Nouns 名詞 - Part 1) -->
+      <section class="card-block">
+        <h3 class="text-3xl font-black text-gray-800 mb-4 border-b-2 border-gray-200 pb-2 flex items-center">
+          <svg class="w-8 h-8 mr-2 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          Vocabulary (單字學習與解析)
+        </h3>
+        
+        <h4 class="text-lg font-bold text-emerald-700 mb-3">1. Nouns 名詞篇</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Classmate -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ classmate <span class="text-sm font-normal text-slate-500">同學</span></div>
+            <p class="text-gray-700 text-sm">
+              E.g.: He is my new <span class="blank w-28 text-red-600 font-hand text-base" data-answer="classmate"></span>.
+            </p>
+            <p class="text-xs text-gray-500 mt-1">（他是我的新同學。）</p>
+            <div class="text-[10px] text-blue-700 bg-blue-50 p-2 rounded mt-2 leading-relaxed">
+              💡 <b>文化小知識：</b> 美國國高中由於採取跑班選課制，同學每堂課都在更換，因此 "classmate" 對母語人士來說概念較薄弱、極為正式書面。當被問到 <i>"How did you know her?"</i> 時，常會使用以下說法：
+              <ul class="list-disc pl-4 mt-1 space-y-0.5 text-[9px]">
+                <li>She is a girl in the same class as me. (我們同班)</li>
+                <li>I met her in high school. / We went to college together.</li>
+                <li>We took the same math class. (我們選同一堂數學課)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Woman -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="font-bold text-lg text-slate-900 mb-1">★ woman <span class="text-sm font-normal text-slate-500">女人</span></div>
+              <p class="text-gray-700 text-sm">
+                E.g.: That <span class="blank w-24 text-red-600 font-hand text-base" data-answer="woman"></span> is our English teacher.
+              </p>
+              <p class="text-xs text-gray-500 mt-1">（那位女士是我們的英文老師。）</p>
+            </div>
+            <div class="mt-2 pt-2 border-t border-slate-100 text-xs">
+              <span class="font-bold text-emerald-700">複數形 (plural)：</span>
+              <span class="blank w-20 text-red-600 font-hand text-base" data-answer="women"></span>
+            </div>
+          </div>
+
+          <!-- Singer -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ singer <span class="text-sm font-normal text-slate-500">歌手</span></div>
+            <p class="text-gray-700 text-sm">
+              E.g.: Jay Chou is a famous <span class="blank w-24 text-red-600 font-hand text-base" data-answer="singer"></span>.
+            </p>
+            <p class="text-xs text-gray-500 mt-1">（周傑倫是一位著名的歌手。）</p>
+          </div>
+
+          <!-- Office worker -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ office worker <span class="text-sm font-normal text-slate-500">上班族</span></div>
+            <p class="text-gray-700 text-sm">
+              E.g.: My father is an office <span class="blank w-24 text-red-600 font-hand text-base" data-answer="worker"></span>.
+            </p>
+            <p class="text-xs text-gray-500 mt-1">（我爸爸是一名上班族。）</p>
+          </div>
+
+          <!-- Housewife -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ housewife <span class="text-sm font-normal text-slate-500">家庭主婦</span></div>
+            <p class="text-gray-700 text-sm">
+              E.g.: My mom is a happy <span class="blank w-28 text-red-600 font-hand text-base" data-answer="housewife"></span>.
+            </p>
+            <p class="text-xs text-gray-500 mt-1">（我媽媽是一位快樂的家庭主婦。）</p>
+          </div>
+
+          <!-- Writer -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ writer <span class="text-sm font-normal text-slate-500">作家</span></div>
+            <p class="text-gray-700 text-sm">
+              E.g.: The <span class="blank w-24 text-red-600 font-hand text-base" data-answer="writer"></span> is nice.
+            </p>
+            <p class="text-xs text-gray-500 mt-1">（那位作家很和善。）</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 5</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 6 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <section class="card-block">
+        <h4 class="text-lg font-bold text-emerald-700 mb-3">1. Nouns 名詞篇 (續)</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <!-- Police Officer -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm col-span-1 md:col-span-2">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ police officer <span class="text-sm font-normal text-slate-500">警察</span></div>
+            <p class="text-gray-700 text-sm mb-2">
+              E.g.: The <span class="blank w-36 text-red-600 font-hand text-base" data-answer="police officer"></span> is very tall. <span class="text-xs text-gray-500">（那位警察很高。）</span>
+            </p>
+            <div class="text-[10px] text-indigo-700 bg-indigo-50 p-2.5 rounded-lg space-y-1">
+              <span class="font-bold block text-xs text-indigo-900">🚨 警務體系單字解析：</span>
+              <p><b>Police:</b> 泛指「警方」群體，恆為複數，前面習慣加 "The"。</p>
+              <p><b>Policeman / Policewoman:</b> 傳統男警女警說法，現較少用，改用中性、客觀的 <b>police officer</b>。</p>
+              <p><b>Cop:</b> 口語俚語，類似中文的「條子」。</p>
+              <p><b>Sheriff:</b> 郡治安官 (最高民選執法官)； <b>Trooper:</b> 州警 (常在跨州高速公路巡邏、抓超速)。</p>
+            </div>
+          </div>
+
+          <!-- Family -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm col-span-1 md:col-span-2">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ family <span class="text-sm font-normal text-slate-500">家庭；家人</span></div>
+            <div class="space-y-2 text-xs">
+              <div>
+                <span class="font-bold text-slate-800">1. 指「家庭整體」 (視為單數)：</span><br>
+                E.g.: My <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="family"></span> is big. <span class="text-slate-400">（我的家庭很大。）</span>
+              </div>
+              <div>
+                <span class="font-bold text-slate-800">2. 指「家庭成員/家人們」 (視為複數)：</span><br>
+                E.g.: All my <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="family"></span> are doctors. <span class="text-slate-400">（我的家人們都是醫生。）</span>
+              </div>
+              <div>
+                <span class="font-bold text-slate-800">3. 指「多個不同的家庭」 (複數形)：</span>
+                <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="families"></span><br>
+                E.g.: Five <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="families"></span> will take a trip together. <span class="text-slate-400">（五個家庭將一起出遊。）</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Baby -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ baby <span class="text-sm font-normal text-slate-500">嬰兒</span></div>
+            <p class="text-gray-700 text-sm">
+              E.g.: The <span class="blank w-24 text-red-600 font-hand text-base" data-answer="baby"></span> is sleeping in the cradle.
+            </p>
+            <p class="text-xs text-gray-500 mt-1">（嬰兒正在搖籃裡睡覺。）</p>
+          </div>
+
+          <!-- Son / Daughter -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ son / daughter <span class="text-sm font-normal text-slate-500">兒子 / 女兒</span></div>
+            <p class="text-gray-700 text-sm">
+              E.g.: They have one <span class="blank w-16 text-red-600 font-hand text-base" data-answer="son"></span> and one <span class="blank w-20 text-red-600 font-hand text-base" data-answer="daughter"></span>.
+            </p>
+            <p class="text-xs text-gray-500 mt-1">（他們有一個兒子和一個女兒。）</p>
+          </div>
+
+          <!-- School levels -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ elementary school <span class="text-sm font-normal text-slate-500">國小</span></div>
+            <p class="text-gray-700 text-sm">
+              E.g.: My brother is in <span class="blank w-36 text-red-600 font-hand text-base" data-answer="elementary school"></span>.
+            </p>
+            <p class="text-xs text-gray-500 mt-1">（我弟弟讀小學。）</p>
+          </div>
+
+          <!-- Junior High School -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ junior high school <span class="text-sm font-normal text-slate-500">國中</span></div>
+            <p class="text-gray-700 text-sm">
+              E.g.: We are <span class="blank w-36 text-red-600 font-hand text-base" data-answer="junior high school"></span> students.
+            </p>
+            <p class="text-xs text-gray-500 mt-1">（我們是國中生。）</p>
+          </div>
+        </div>
+
+        <!-- 親戚關係專題框 -->
+        <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+          <span class="font-bold text-emerald-900 text-xs block mb-2">⭐ 親族單字總整理 (Aunt/Uncle/Cousin)</span>
+          <div class="grid grid-cols-2 gap-3 text-xs text-slate-700">
+            <div><b>uncle:</b> 叔叔、伯伯、舅舅； <b>uncle-in-law:</b> 姑丈、姨丈</div>
+            <div><b>aunt:</b> 姑姑、阿姨、舅媽、嬸嬸、伯母</div>
+            <div class="col-span-2"><b>cousin:</b> 表堂兄弟姊妹（不分男女）</div>
+          </div>
+          <p class="text-slate-700 text-xs mt-3 pt-2 border-t border-emerald-200/50">
+            E.g.: My <span class="blank w-16 text-red-600 font-hand text-xs" data-answer="uncle"></span>, <span class="blank w-16 text-red-600 font-hand text-xs" data-answer="aunt"></span>, and <span class="blank w-16 text-red-600 font-hand text-xs" data-answer="cousin"></span> live in Taipei. (我的叔叔、阿姨和堂哥住在台北。)
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 6</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 7 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <section class="card-block">
+        <h4 class="text-lg font-bold text-emerald-700 mb-3">2. Adjectives 形容詞篇</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Handsome -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ handsome <span class="text-sm font-normal text-slate-500">帥氣的</span></div>
+            <p class="text-gray-700 text-sm">E.g.: Your brother is very <span class="blank w-24 text-red-600 font-hand text-base" data-answer="handsome"></span>.</p>
+            <p class="text-xs text-gray-500 mt-1">（你哥哥很帥。）</p>
+          </div>
+
+          <!-- New -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ new <span class="text-sm font-normal text-slate-500">新的</span></div>
+            <p class="text-gray-700 text-sm">E.g.: I have a <span class="blank w-16 text-red-600 font-hand text-base" data-answer="new"></span> bicycle.</p>
+            <p class="text-xs text-gray-500 mt-1">（我有一部新單車。）</p>
+          </div>
+
+          <!-- Young -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ young <span class="text-sm font-normal text-slate-500">年輕的</span></div>
+            <p class="text-gray-700 text-sm">E.g.: The teacher is very <span class="blank w-16 text-red-600 font-hand text-base" data-answer="young"></span>.</p>
+            <p class="text-xs text-gray-500 mt-1">（那位老師很年輕。）</p>
+          </div>
+
+          <!-- Beautiful -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ beautiful <span class="text-sm font-normal text-slate-500">美麗的</span></div>
+            <p class="text-gray-700 text-sm">E.g.: The flowers are <span class="blank w-24 text-red-600 font-hand text-base" data-answer="beautiful"></span>.</p>
+            <p class="text-xs text-gray-500 mt-1">（這些花很美。）</p>
+          </div>
+
+          <!-- Dear -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm col-span-1 md:col-span-2">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ dear <span class="text-sm font-normal text-slate-500">親愛的 (adj.)；親愛的人 (n.)</span></div>
+            <div class="space-y-2 text-sm text-gray-700">
+              <div>
+                E.g. 1: <span class="blank w-16 text-red-600 font-hand text-base" data-answer="Dear"></span> Tom, happy birthday! <br>
+                <span class="text-xs text-gray-500">（親愛的湯姆，生日快樂！）</span>
+              </div>
+              <div>
+                E.g. 2: Do you want a cup of coffee, my <span class="blank w-16 text-red-600 font-hand text-base" data-answer="dear"></span>? <br>
+                <span class="text-xs text-gray-500">（親愛的，要不要來杯咖啡？）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="text-lg font-bold text-emerald-700 mb-3 mt-6">3. Adverbs & Others 副詞與其他</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Very -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ very <span class="text-sm font-normal text-slate-500">非常 (adv.)</span></div>
+            <p class="text-gray-700 text-sm">E.g.: The dog is <span class="blank w-16 text-red-600 font-hand text-base" data-answer="very"></span> cute.</p>
+            <p class="text-xs text-gray-500 mt-1">（這隻狗非常可愛。）</p>
+          </div>
+
+          <!-- Too -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ too <span class="text-sm font-normal text-slate-500">太、過於 (adv.)</span></div>
+            <p class="text-gray-700 text-sm">E.g.: The soup is <span class="blank w-16 text-red-600 font-hand text-base" data-answer="too"></span> hot.</p>
+            <p class="text-xs text-gray-500 mt-1">（這湯太燙了。）</p>
+          </div>
+
+          <!-- Nice to meet you -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ Nice to meet you. <span class="text-sm font-normal text-slate-500">高興認識你</span></div>
+            <p class="text-gray-700 text-xs">E.g.: Hi, I am Kevin. <span class="blank w-36 text-red-600 font-hand text-sm" data-answer="Nice to meet you"></span>.</p>
+            <p class="text-xs text-gray-500 mt-1">（嗨，我是凱文。見到你很高興。）</p>
+          </div>
+
+          <!-- Really -->
+          <div class="vocab-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="font-bold text-lg text-slate-900 mb-1">★ really <span class="text-sm font-normal text-slate-500">真的地、真的 (adv.)</span></div>
+            <p class="text-gray-700 text-sm">E.g.: I <span class="blank w-16 text-red-600 font-hand text-base" data-answer="really"></span> like this game.</p>
+            <p class="text-xs text-gray-500 mt-1">（我真的很喜歡這個遊戲。）</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 7</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 8 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <section class="card-block">
+        <h3 class="text-2xl font-black text-gray-800 mb-4 border-b-2 border-gray-200 pb-2">Dialogue (情境對話)</h3>
+        
+        <div class="space-y-4">
+          <!-- 對話一 -->
+          <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+            <div class="text-xs font-bold text-emerald-600 mb-2">📍 Scene 1: At School (在學校)</div>
+            <div class="space-y-2 text-sm leading-relaxed">
+              <div class="flex"><span class="font-bold text-blue-700 w-16 shrink-0">Jamie:</span> <span>Good morning, Yuki.</span></div>
+              <div class="flex"><span class="font-bold text-pink-600 w-16 shrink-0">Yuki:</span> <span>Good morning, Jamie.</span></div>
+              <div class="flex"><span class="font-bold text-blue-700 w-16 shrink-0">Jamie:</span> <span>Look at that handsome boy. Who is he?</span></div>
+              <div class="flex"><span class="font-bold text-pink-600 w-16 shrink-0">Yuki:</span> <span>That's Zac, our new classmate.</span></div>
+              <div class="flex"><span class="font-bold text-blue-700 w-16 shrink-0">Jamie:</span> <span>And the young woman?</span></div>
+              <div class="flex"><span class="font-bold text-pink-600 w-16 shrink-0">Yuki:</span> <span>That's Zac's sister, Sophie. She's a nurse.</span></div>
+              <div class="flex"><span class="font-bold text-blue-700 w-16 shrink-0">Jamie:</span> <span>She's very tall.</span></div>
+              <div class="flex"><span class="font-bold text-pink-600 w-16 shrink-0">Yuki:</span> <span>She's beautiful, too.</span></div>
+            </div>
+            
+            <!-- 中文翻譯 -->
+            <div class="translation hidden mt-3 p-3 bg-white rounded-lg border border-slate-200 text-xs text-slate-500 space-y-1">
+              <p><b>傑米：</b> 早上好，由紀。</p>
+              <p><b>由紀：</b> 早上好，傑米。</p>
+              <p><b>傑米：</b> 看那個帥氣的男孩。他是誰？</p>
+              <p><b>由紀：</b> 那是柴克，我們的新同學。</p>
+              <p><b>傑米：</b> 那那位年輕女士呢？</p>
+              <p><b>由紀：</b> 那是柴克的姐姐索菲。她是一名護士。</p>
+              <p><b>傑米：</b> 她非常高。</p>
+              <p><b>由紀：</b> 她也很漂亮。</p>
+            </div>
+          </div>
+
+          <!-- 對話二 -->
+          <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+            <div class="text-xs font-bold text-emerald-600 mb-2">📍 Scene 2: In the Classroom (在教室裡)</div>
+            <div class="space-y-2 text-sm leading-relaxed">
+              <div class="flex"><span class="font-bold text-purple-700 w-16 shrink-0">Zac:</span> <span>Hi, I'm Zac Hugo. Nice to meet you.</span></div>
+              <div class="flex"><span class="font-bold text-blue-700 w-16 shrink-0">Jamie:</span> <span>I'm Jamie Parker. Nice to meet you, too.</span></div>
+              <div class="flex"><span class="font-bold text-purple-700 w-16 shrink-0">Zac:</span> <span>Who's this, Jamie? Is he your brother?</span></div>
+              <div class="flex"><span class="font-bold text-blue-700 w-16 shrink-0">Jamie:</span> <span>No, he isn't. He's my cousin, Max. Max Banker.</span></div>
+              <div class="flex"><span class="font-bold text-purple-700 w-16 shrink-0">Zac:</span> <span>Is Max a student?</span></div>
+              <div class="flex"><span class="font-bold text-blue-700 w-16 shrink-0">Jamie:</span> <span>No, he isn't. He's a doctor.</span></div>
+              <div class="flex"><span class="font-bold text-purple-700 w-16 shrink-0">Zac:</span> <span>Really? How old is he?</span></div>
+              <div class="flex"><span class="font-bold text-blue-700 w-16 shrink-0">Jamie:</span> <span>He's twenty-nine years old.</span></div>
+              <div class="flex"><span class="font-bold text-purple-700 w-16 shrink-0">Zac:</span> <span>I see.</span></div>
+            </div>
+
+            <!-- 中文翻譯 -->
+            <div class="translation hidden mt-3 p-3 bg-white rounded-lg border border-slate-200 text-xs text-slate-500 space-y-1">
+              <p><b>柴克：</b> 嗨，我是柴克·雨果。高興認識你。</p>
+              <p><b>傑米：</b> 我是傑米·帕克。我也很高興認識你。</p>
+              <p><b>柴克：</b> 傑米，這是誰？他是你哥哥嗎？</p>
+              <p><b>傑米：</b> 不，他不是。他是我堂哥馬克斯·班克。</p>
+              <p><b>柴克：</b> 馬克斯是學生嗎？</p>
+              <p><b>傑米：</b> 不，他不是。他是醫生。</p>
+              <p><b>柴克：</b> 真的嗎？他幾歲了？</p>
+              <p><b>傑米：</b> 他二十九歲了。</p>
+              <p><b>柴克：</b> 我明白了。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 8</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 9 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Reading -->
+      <section class="card-block">
+        <h3 class="text-2xl font-black text-gray-800 mb-4 border-b-2 border-gray-200 pb-2">Reading (短文閱讀)</h3>
+        
+        <div class="bg-indigo-50 rounded-xl p-8 border border-indigo-200 shadow-sm relative overflow-hidden mb-6">
+          <div class="absolute top-0 right-0 bg-indigo-600 text-white font-bold text-xs px-3 py-1 rounded-bl-lg">
+            ⭐ Reading Essay
+          </div>
+          <h4 class="text-xl font-bold text-indigo-900 mb-4">My Dear Family</h4>
+          <p class="text-base leading-relaxed text-gray-800 indent-8 font-medium">
+            Hi, I'm Jamie, and this is my dear family. We are a family of five. My mom is an office worker. She's thirty-five years old. My dad is a teacher. He's thirty-five, too. My sister is an elementary school student, and I'm a junior high school student. She's ten, and I'm thirteen. And my baby brother, Dan, is one year old. My family is very dear to me.
+          </p>
+        </div>
+
+        <!-- 中文翻譯對照框 -->
+        <div class="translation hidden bg-emerald-50 rounded-xl p-6 border border-emerald-200 text-sm text-emerald-800 mb-6 space-y-2">
+          <span class="font-bold block text-emerald-900">📝 短文翻譯：</span>
+          <p class="leading-relaxed indent-8">
+            嗨，我是傑米，這是我的親愛家庭。我們是五口之家。我媽媽是名上班族，她三十五歲。我爸爸是個老師，他也是三十五歲。我妹妹是個國小生，而我是個國中生。她十歲，我十三歲。而我的嬰兒弟弟丹一歲。我的家庭對我來說非常珍貴。
+          </p>
+        </div>
+
+        <!-- 翻譯手寫區 -->
+        <div class="border border-slate-200 rounded-xl p-6 bg-slate-50 space-y-3">
+          <span class="font-bold text-slate-800 text-sm block">✍️ 中文翻譯手寫格 (Please translate the essay above into Chinese)：</span>
+          <div class="space-y-4">
+            <div class="border-b border-dashed border-slate-300 h-8"></div>
+            <div class="border-b border-dashed border-slate-300 h-8"></div>
+            <div class="border-b border-dashed border-slate-300 h-8"></div>
+            <div class="border-b border-dashed border-slate-300 h-8"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 9</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 10 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Section F: Usage (Look用法全解) -->
+      <section class="card-block">
+        <h3 class="text-2xl font-bold text-emerald-800 mb-4 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-8 h-8 rounded-full inline-flex items-center justify-center mr-3 text-base">E</span>
+          Usage (精選片語與句型解析)
+        </h3>
+        
+        <h4 class="text-lg font-bold text-emerald-700 mb-3">1. 動詞 "Look" 變化大解析</h4>
+        <p class="text-slate-600 text-xs mb-3">"Look" 在英文中能與 dance, for, up 等不同介系詞搭配，變化出極其豐富的用法。請熟記並熟練：</p>
+
+        <!-- 12種用法網格 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <!-- 1 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look! (感嘆詞)</span>
+            <p class="text-slate-500">吸引他人注意，常用於現在進行式。類似 Listen!</p>
+            <p class="text-slate-700 font-semibold mt-1">例：Look! The birds are singing.</p>
+          </div>
+          <!-- 2 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look at / Take a look at</span>
+            <p class="text-slate-500">「注視、看著」特定人事物。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：Please look at the blackboard.</p>
+          </div>
+          <!-- 3 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look + adj / Look like + N</span>
+            <p class="text-slate-500">連綴動詞。「看起來...」/「看起來像...」。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：You look tired. / The cloud looks like a dog.</p>
+          </div>
+          <!-- 4 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look for / Have a look for</span>
+            <p class="text-slate-500">「尋找」遺失或需要的東西（著重過程）。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：I am looking for my keys.</p>
+          </div>
+          <!-- 5 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look after</span>
+            <p class="text-slate-500">「照顧、照料」(= take care of)。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：Can you help look after my cat?</p>
+          </div>
+          <!-- 6 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look around</span>
+            <p class="text-slate-500">「環顧四周」；「在商店閒逛」。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：We spent the afternoon looking around.</p>
+          </div>
+          <!-- 7 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look out for / Watch out for</span>
+            <p class="text-slate-500">「小心、留意」潛在危險或人事物。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：Look out for cars when crossing streets.</p>
+          </div>
+          <!-- 8 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look up</span>
+            <p class="text-slate-500">「查閱」單字或資訊。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：Look up the word in the dictionary.</p>
+          </div>
+          <!-- 9 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look down on / Look up to</span>
+            <p class="text-slate-500">Look down on 是「瞧不起」；Look up to 是「尊敬」。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：I really look up to my father.</p>
+          </div>
+          <!-- 10 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look up and down</span>
+            <p class="text-slate-500">「上下打量某人」（通常帶審視或沒禮貌意味）。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：The guard looked him up and down.</p>
+          </div>
+          <!-- 11 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look through / Look over</span>
+            <p class="text-slate-500">through為「仔細審閱」；over為「快速檢查/翻閱）。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：Look through the report carefully.</p>
+          </div>
+          <!-- 12 -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="font-bold text-emerald-800 block mb-1">★ Look to SB to VR / for N</span>
+            <p class="text-slate-500">「寄望、仰賴」某人做某事或尋求支援。</p>
+            <p class="text-slate-700 font-semibold mt-1">例：They look to the government for help.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 10</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 11 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">揚森英語</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Look用法練習題 -->
+      <section class="card-block">
+        <h4 class="text-lg font-bold text-emerald-700 mb-3 flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+          "Look" 片語克漏字填空 (Practice Quiz)
+        </h4>
+        <p class="text-slate-600 text-xs mb-4">請根據前一頁所學的 12 種 "Look" 用法，填入最適合的介系詞片語：</p>
+        
+        <div class="space-y-4 text-sm text-slate-800">
+          <div class="flex items-start">
+            <span class="bg-slate-200 text-slate-800 px-2 py-0.5 rounded text-xs mr-3 font-bold">1</span>
+            <div>
+              Excuse me, sir. I am looking <span class="blank w-24 text-red-600 font-hand text-lg" data-answer="for"></span> my wallet.
+              <span class="text-xs text-slate-400 block mt-0.5">（打擾一下先生。我正在尋找我的皮夾。）</span>
+            </div>
+          </div>
+
+          <div class="flex items-start">
+            <span class="bg-slate-200 text-slate-800 px-2 py-0.5 rounded text-xs mr-3 font-bold">2</span>
+            <div>
+              After watching the sci-fi movie, Hank looked <span class="blank w-24 text-red-600 font-hand text-lg" data-answer="up"></span> the terms he didn't understand on the Internet.
+              <span class="text-xs text-slate-400 block mt-0.5">（看完科幻電影後，漢克在上網查了他不懂的專業術語。）</span>
+            </div>
+          </div>
+
+          <div class="flex items-start">
+            <span class="bg-slate-200 text-slate-800 px-2 py-0.5 rounded text-xs mr-3 font-bold">3</span>
+            <div>
+              Look! The police officer is looking <span class="blank w-36 text-red-600 font-hand text-lg" data-answer="up and down"></span> the strange man from head to toe before asking for his ID.
+              <span class="text-xs text-slate-400 block mt-0.5">（看！那位警察在要身分證前，正上下打量著這名奇怪的男人。）</span>
+            </div>
+          </div>
+
+          <div class="flex items-start">
+            <span class="bg-slate-200 text-slate-800 px-2 py-0.5 rounded text-xs mr-3 font-bold">4</span>
+            <div>
+              When Kevin moved to a new city, he had no friends and had to look <span class="blank w-24 text-red-600 font-hand text-lg" data-answer="to"></span> his teachers for help and guidance.
+              <span class="text-xs text-slate-400 block mt-0.5">（當凱文搬到新城市時，他沒有朋友，必須尋求老師的幫助與引導。）</span>
+            </div>
+          </div>
+
+          <div class="flex items-start">
+            <span class="bg-slate-200 text-slate-800 px-2 py-0.5 rounded text-xs mr-3 font-bold">5</span>
+            <div>
+              Dr. Lin is a great scientist who has saved thousands of lives. Almost everyone in our town looks <span class="blank w-24 text-red-600 font-hand text-lg" data-answer="up to"></span> him.
+              <span class="text-xs text-slate-400 block mt-0.5">（林醫生是一位拯救了成千上萬生命偉大科學家。我們小鎮上的每個人都很尊敬他。）</span>
+            </div>
+          </div>
+
+          <div class="flex items-start">
+            <span class="bg-slate-200 text-slate-800 px-2 py-0.5 rounded text-xs mr-3 font-bold">6</span>
+            <div>
+              Before you sign the contract, you should look <span class="blank w-24 text-red-600 font-hand text-lg" data-answer="through"></span> the details carefully to make sure there are no mistakes.
+              <span class="text-xs text-slate-400 block mt-0.5">（在簽合同前，你應該仔細審查細節以確保沒有錯誤。）</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section G: The, This, That, These, Those -->
+      <section class="card-block mt-6">
+        <h4 class="text-lg font-bold text-emerald-700 mb-3 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-6 h-6 rounded-full inline-flex items-center justify-center mr-2 text-xs">2</span>
+          指示代名詞與冠詞 (The, This, That, These, Those)
+        </h4>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-slate-300 text-center text-xs font-medium">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-2.5 border border-slate-300">單字</th>
+                <th class="p-2.5 border border-slate-300">詞性分類</th>
+                <th class="p-2.5 border border-slate-300">距離/指代關係</th>
+                <th class="p-2.5 border border-slate-300">單/複數</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-700">The</td>
+                <td class="p-2 border border-slate-300">定冠詞</td>
+                <td class="p-2 border border-slate-300">特定指代 (不限距離)</td>
+                <td class="p-2 border border-slate-300">單/複數皆可</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-700">This</td>
+                <td class="p-2 border border-slate-300">指示代名詞/形容詞</td>
+                <td class="p-2 border border-slate-300">近 (這)</td>
+                <td class="p-2 border border-slate-300">單數</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-700">That</td>
+                <td class="p-2 border border-slate-300">指示代名詞/形容詞</td>
+                <td class="p-2 border border-slate-300">遠 (那)</td>
+                <td class="p-2 border border-slate-300">單數</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-700">These</td>
+                <td class="p-2 border border-slate-300">指示代名詞/形容詞</td>
+                <td class="p-2 border border-slate-300">近 (這些)</td>
+                <td class="p-2 border border-slate-300">複數</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-700">Those</td>
+                <td class="p-2 border border-slate-300">指示代名詞/形容詞</td>
+                <td class="p-2 border border-slate-300">遠 (那些)</td>
+                <td class="p-2 border border-slate-300">複數</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-slate-500 text-[10px] mt-2 italic text-center">💡 核心精妙：只要「把手指出去」就可以區分遠近與單複！</p>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 11</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 12 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Section H: Full Name 姓名結構 -->
+      <section class="card-block">
+        <h4 class="text-lg font-bold text-emerald-700 mb-2">3. 英文姓名結構解析 (Full Name Structure)</h4>
+        <p class="text-slate-600 text-xs mb-3">公式：<b>Full Name = First/Fore/Given Name + Middle Name + Last/Sur/Family Name</b></p>
+        
+        <!-- 名人網格與預留相片 (已完全去除任何愚蠢的圖片中文名稱標籤，保持純淨設計) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+          <!-- Curry (圖片6.png) -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-between">
+            <div class="w-full aspect-square max-h-[90px] border border-dashed border-slate-300 bg-white rounded flex items-center justify-center overflow-hidden mb-2">
+              <img src="./圖片6.png" alt="Curry" class="object-cover w-full h-full" onerror="handleImageError(this)">
+            </div>
+            <span class="font-bold text-xs text-blue-900 block">Wardell Stephen Curry</span>
+          </div>
+
+          <!-- LeBron (圖片7.png) -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-between">
+            <div class="w-full aspect-square max-h-[90px] border border-dashed border-slate-300 bg-white rounded flex items-center justify-center overflow-hidden mb-2">
+              <img src="./圖片7.png" alt="LeBron" class="object-cover w-full h-full" onerror="handleImageError(this)">
+            </div>
+            <span class="font-bold text-xs text-blue-900 block">LeBron Raymone James</span>
+          </div>
+
+          <!-- Trump (圖片8.png) -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-between">
+            <div class="w-full aspect-square max-h-[90px] border border-dashed border-slate-300 bg-white rounded flex items-center justify-center overflow-hidden mb-2">
+              <img src="./圖片8.png" alt="Trump" class="object-cover w-full h-full" onerror="handleImageError(this)">
+            </div>
+            <span class="font-bold text-xs text-blue-900 block">Donald John Trump</span>
+          </div>
+
+          <!-- Obama (圖片9.png) -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-between">
+            <div class="w-full aspect-square max-h-[90px] border border-dashed border-slate-300 bg-white rounded flex items-center justify-center overflow-hidden mb-2">
+              <img src="./圖片9.png" alt="Obama" class="object-cover w-full h-full" onerror="handleImageError(this)">
+            </div>
+            <span class="font-bold text-xs text-blue-900 block">Barack Hussein Obama</span>
+          </div>
+
+          <!-- Cena (圖片10.png) -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-between">
+            <div class="w-full aspect-square max-h-[90px] border border-dashed border-slate-300 bg-white rounded flex items-center justify-center overflow-hidden mb-2">
+              <img src="./圖片10.png" alt="Cena" class="object-cover w-full h-full" onerror="handleImageError(this)">
+            </div>
+            <span class="font-bold text-[11px] text-blue-900 block leading-tight">John Felix</span>
+			<span class="font-bold text-[11px] text-blue-900 block leading-tight">Anthony Cena</span>
+          </div>
+
+          <!-- The Rock (圖片11.png) -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-between">
+            <div class="w-full aspect-square max-h-[90px] border border-dashed border-slate-300 bg-white rounded flex items-center justify-center overflow-hidden mb-2">
+              <img src="./圖片11.png" alt="The Rock" class="object-cover w-full h-full" onerror="handleImageError(this)">
+            </div>
+            <span class="font-bold text-[11px] text-blue-900 block leading-tight">Dwayne Douglas </span>
+			<span class="font-bold text-[11px] text-blue-900 block leading-tight">"The Rock" Johnson</span>
+          </div>
+
+          <!-- Swift (圖片12.png) -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-between">
+            <div class="w-full aspect-square max-h-[90px] border border-dashed border-slate-300 bg-white rounded flex items-center justify-center overflow-hidden mb-2">
+              <img src="./圖片12.png" alt="Taylor Swift" class="object-cover w-full h-full" onerror="handleImageError(this)">
+            </div>
+            <span class="font-bold text-xs text-blue-900 block">Taylor Alison Swift</span>
+          </div>
+
+          <!-- Ed Sheeran (圖片13.png) -->
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-between">
+            <div class="w-full aspect-square max-h-[90px] border border-dashed border-slate-300 bg-white rounded flex items-center justify-center overflow-hidden mb-2">
+              <img src="./圖片13.png" alt="Ed Sheeran" class="object-cover w-full h-full" onerror="handleImageError(this)">
+            </div>
+            <span class="font-bold text-xs text-blue-900 block">Edward Christopher Sheeran</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section I: 英文稱謂 Mr. / Mrs. / Ms. / Miss -->
+      <section class="card-block">
+        <h4 class="text-lg font-bold text-emerald-700 mb-3">4. 尊稱與社交稱謂全解</h4>
+        <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100 text-xs space-y-3">
+          <div>
+            <span class="font-bold text-slate-900">👦 男生專用：</span>
+            <span class="font-bold text-indigo-700">Mr.</span> (Mister) 不論已婚或未婚皆通用。
+          </div>
+          <div>
+            <span class="font-bold text-slate-900">👧 女生細分：</span>
+            <ul class="list-disc pl-4 mt-1 space-y-1">
+              <li><b>Miss:</b> 確定「未婚」者適用。</li>
+              <li><b>Mrs.:</b> 確定「已婚」者適用（發音為 /'mɪsɪz/）。</li>
+              <li><b>Ms.:</b> 不確定是否已婚，或在正式、商務、初次見面場合適用（發音為 /mɪz/）。</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-indigo-200/50">
+            <span class="font-bold text-slate-900">🎓 專業職稱稱呼：</span>
+            <b>Dr.</b> (Doctor, 醫生或博士) / <b>Prof.</b> (Professor, 教授)
+          </div>
+          <p class="text-amber-700 bg-amber-50 p-2 rounded text-[10px] leading-relaxed">
+            ⚠️ <b>注意重點：</b> 以上尊稱後面<b>必須接對方的「姓氏（Last Name）」或「全名（Full Name）」</b>，絕對不能單獨接「名（First Name）」。<br>
+            例：Mr. President (總統先生)、Mr. Carter (卡特先生)、Miss Miller (米勒小姐)、Ms. Wendy (溫蒂女士)。
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 12</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 13 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- 稱謂延伸：Sir, Madam, Dame, Lord -->
+      <section class="card-block">
+        <h4 class="text-base font-bold text-emerald-700 mb-2">⭐ 英國社交尊稱與貴族頭銜 (Sir / Madam / Dame / Lord)</h4>
+        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-xs leading-relaxed">
+          <div>
+            <span class="font-bold text-indigo-800">1. Sir (先生) 與 Ma'am / Madam (女士)</span>
+            <ul class="list-disc pl-4 mt-1 space-y-1">
+              <li><b>用法一 (單用)：</b> 適用於正式場合、不知對方姓名時。例：<i>"May I take your order, sir?"</i> / <i>"Is this your coat, ma'am?"</i></li>
+              <li><b>用法二 (接名稱)：</b> Sir 接「名字」或「全名」，Madam 接「職稱」。首字必須大寫。例：<b>Sir Thomas</b> (湯瑪斯爵士)、<b>Madam Ambassador</b> (大使女士)。</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-slate-200">
+            <span class="font-bold text-indigo-800">2. 爵位頭銜比較：</span>
+            <ul class="list-disc pl-4 mt-1 space-y-1">
+              <li><b>Sir</b> (爵士)、<b>Lady</b> (爵士夫人)、<b>Dame</b> (女爵) ➔ 榮譽勳位，<b>不可世襲</b>。</li>
+              <li><b>Lord</b> (勳爵，公/侯/伯/子/男爵) ➔ 貴族封號，<b>可世襲</b>。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section E: a (group) of number -->
+      <section class="card-block">
+        <h3 class="text-xl font-bold text-emerald-800 mb-2 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-6 h-6 rounded-full inline-flex items-center justify-center mr-2 text-xs">5</span>
+          a + (集合單位) + of + 數量 的量詞用法
+        </h3>
+        <p class="text-slate-600 text-xs mb-2">表示「一個有多少數量的群體」的常見用法：</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-2.5 bg-blue-50/50 rounded border border-blue-100">
+            <span class="font-bold text-blue-900 block">★ a family of five</span>
+            <span>一個五口之家</span>
+          </div>
+          <div class="p-2.5 bg-blue-50/50 rounded border border-blue-100">
+            <span class="font-bold text-blue-900 block">★ a class of twenty</span>
+            <span>一個二十人的班級</span>
+          </div>
+          <div class="p-2.5 bg-blue-50/50 rounded border border-blue-100">
+            <span class="font-bold text-blue-900 block">★ a team of nine</span>
+            <span>一個九人的隊伍</span>
+          </div>
+          <div class="p-2.5 bg-blue-50/50 rounded border border-blue-100">
+            <span class="font-bold text-blue-900 block">★ a group of sixty-seven</span>
+            <span>一個六十七人的團體</span>
+          </div>
+          <div class="p-2.5 bg-blue-50/50 rounded border border-blue-100">
+            <span class="font-bold text-blue-900 block">★ a company of one hundred</span>
+            <span>一個一百人的連隊/公司</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 13</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 14 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-4">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Section F: Types of Jobs -->
+      <section class="card-block">
+        <h3 class="text-xl font-bold text-emerald-800 mb-2 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-6 h-6 rounded-full inline-flex items-center justify-center mr-2 text-xs">4</span>
+          職業名詞字尾分類與性別差異 (Types of Jobs)
+        </h3>
+        <p class="text-slate-500 text-[11px] mb-3">★ 請在括號中寫出各單字的中文意思，教師解答版將自動顯示答案：</p>
+        
+        <!-- 橫向排列結構（3個大橫行垂直排列，完美對齊，永不溢出） -->
+        <div class="space-y-1.5 text-[11px]">
+  
+		  <div class="p-1.5 bg-slate-50 border border-slate-200 rounded-lg h-fit w-full">
+			<span class="font-bold text-slate-800 text-[11px] block mb-0.5">■ 1. -er 字尾職業規律</span>
+			<table class="w-full table-fixed border-collapse border border-slate-300 text-[10.5px] text-left bg-white">
+			  <tbody>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• singer</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="歌手"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• player</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="選手 / 球員"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• worker</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="工人 / 員工"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• dancer</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="舞者"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• farmer</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="農夫"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• driver</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="司機 / 駕駛"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• writer</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="作家"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• teacher</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="教師 / 老師"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• officer</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="軍官 / 警官"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• engineer</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="工程師"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• painter</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="畫家"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• manager</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="經理 / 主管"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• designer</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="設計師"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• reporter</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="記者"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• babysitter</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="保姆"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• photographer</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="攝影師"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• shopkeeper</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="店主 / 老闆"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• housekeeper</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="管家 / 舍監"></span></td>
+				</tr>
+			  </tbody>
+			</table>
+		  </div>
+
+		  <div class="p-1.5 bg-slate-50 border border-slate-200 rounded-lg h-fit w-full">
+			<span class="font-bold text-slate-800 text-[11px] block mb-0.5">■ 2. -or 字尾職業規律</span>
+			<table class="w-full table-fixed border-collapse border border-slate-300 text-[10.5px] text-left bg-white">
+			  <tbody>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• professor</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="教授"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• tutor</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="家庭教師"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• director</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="導演 / 經理"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• supervisor</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="監督者 / 主管"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• animator</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="動畫師"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• operator</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="操作員 / 接線生"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• instructor</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="教練 / 講師"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• translator</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="翻譯員"></span></td>
+				  <td class="p-1 border border-slate-200 bg-slate-50 font-bold text-slate-400 text-center">-</td>
+				  <td class="p-1 border border-slate-200 text-center text-slate-400">-</td>
+				</tr>
+			  </tbody>
+			</table>
+		  </div>
+
+		  <div class="p-1.5 bg-slate-50 border border-slate-200 rounded-lg h-fit w-full">
+			<span class="font-bold text-slate-800 text-[11px] block mb-0.5">■ 3. -ian 字尾 (通常具特定技術)</span>
+			<table class="w-full table-fixed border-collapse border border-slate-300 text-[10.5px] text-left bg-white">
+			  <tbody>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• technician</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="技術人員"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• magician</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="魔術師"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• electrician</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="電工"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• mathematician</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="數學家"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• politician</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="政治家"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• librarian</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="圖書管理員"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• physician</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="內科醫生"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• musician</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="音樂家"></span></td>
+				  <td class="p-1 border border-slate-200 bg-slate-50 font-bold text-slate-400 text-center">-</td>
+				  <td class="p-1 border border-slate-200 text-center text-slate-400">-</td>
+				</tr>
+			  </tbody>
+			</table>
+		  </div>
+
+		  <div class="p-1.5 bg-slate-50 border border-slate-200 rounded-lg h-fit w-full">
+			<span class="font-bold text-slate-800 text-[11px] block mb-0.5">■ 4. -ist 字尾 (通常為特定領域專業人員)</span>
+			<table class="w-full table-fixed border-collapse border border-slate-300 text-[10.5px] text-left bg-white">
+			  <tbody>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• specialist</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="專家"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• economist</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="經濟學家"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• therapist</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="治療師"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• physicist</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="物理學家"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• technologist</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="技術專家"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• artist</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="藝術家"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• scientist</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="科學家"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• biologist</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="生物學家"></span></td>
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• journalist</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="新聞記者"></span></td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 font-bold bg-slate-50 w-[20%] whitespace-nowrap">• dentist</td>
+				  <td class="p-1 border border-slate-200 w-[13.33%]"><span class="blank w-full !min-w-0" data-answer="牙醫"></span></td>
+				  <td class="p-1 border border-slate-200 bg-slate-50 font-bold text-slate-400 text-center">-</td>
+				  <td class="p-1 border border-slate-200 text-center text-slate-400">-</td>
+				  <td class="p-1 border border-slate-200 bg-slate-50 font-bold text-slate-400 text-center">-</td>
+				  <td class="p-1 border border-slate-200 text-center text-slate-400">-</td>
+				</tr>
+			  </tbody>
+			</table>
+		  </div>
+
+		  <div class="p-1.5 bg-slate-50 border border-slate-200 rounded-lg h-fit w-full">
+			<div class="flex justify-between items-center mb-0.5">
+			  <span class="font-bold text-slate-800 text-[11px]">■ 5. Gender Difference (性別職業與稱謂對照)</span>
+			  <span class="text-[8px] font-bold text-blue-600 bg-blue-100 px-1 py-0.2 rounded">♂ MALE VS ♀ FEMALE</span>
+			</div>
+			<table class="w-full table-fixed border-collapse border border-slate-300 text-[10.5px] text-left bg-white">
+			  <tbody>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 w-[30%]">
+					<div class="flex justify-between items-center whitespace-nowrap">
+					  <span class="font-bold text-slate-700">• actor <span class="text-blue-500 font-black">♂</span> / actress <span class="text-pink-400 font-black">♀</span></span>
+					</div>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[20%] text-center">
+					<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded text-[9px] font-bold">演員</span>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[30%]">
+					<div class="flex justify-between items-center whitespace-nowrap">
+					  <span class="font-bold text-slate-700">• poet <span class="text-blue-500 font-black">♂</span> / poetess <span class="text-pink-400 font-black">♀</span></span>
+					</div>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[20%] text-center">
+					<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded text-[9px] font-bold">詩人</span>
+				  </td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 w-[30%]">
+					<div class="flex justify-between items-center whitespace-nowrap">
+					  <span class="font-bold text-slate-700">• king <span class="text-blue-500 font-black">♂</span> / queen <span class="text-pink-400 font-black">♀</span></span>
+					</div>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[20%] text-center">
+					<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded text-[9px] font-bold">國王/女王</span>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[30%]">
+					<div class="flex justify-between items-center whitespace-nowrap">
+					  <span class="font-bold text-slate-700">• wizard <span class="text-blue-500 font-black">♂</span> / witch <span class="text-pink-400 font-black">♀</span></span>
+					</div>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[20%] text-center">
+					<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded text-[9px] font-bold">男巫/女巫</span>
+				  </td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 w-[30%]">
+					<div class="flex justify-between items-center whitespace-nowrap">
+					  <span class="font-bold text-slate-700">• god <span class="text-blue-500 font-black">♂</span> / goddess <span class="text-pink-400 font-black">♀</span></span>
+					</div>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[20%] text-center">
+					<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded text-[9px] font-bold">男神/女神</span>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[30%]">
+					<div class="flex justify-between items-center whitespace-nowrap">
+					  <span class="font-bold text-slate-700">• waiter <span class="text-blue-500 font-black">♂</span> / waitress <span class="text-pink-400 font-black">♀</span></span>
+					</div>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[20%] text-center">
+					<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded text-[9px] font-bold">服務生</span>
+				  </td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 w-[30%]">
+					<div class="flex justify-between items-center whitespace-nowrap">
+					  <span class="font-bold text-slate-700">• servant <span class="text-blue-500 font-black">♂</span> / maid <span class="text-pink-400 font-black">♀</span></span>
+					</div>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[20%] text-center">
+					<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded text-[9px] font-bold">僕人/女僕</span>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[30%]">
+					<div class="flex justify-between items-center whitespace-nowrap">
+					  <span class="font-bold text-slate-700">• hero <span class="text-blue-500 font-black">♂</span> / heroine <span class="text-pink-400 font-black">♀</span></span>
+					</div>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[20%] text-center">
+					<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded text-[9px] font-bold">英雄/女傑</span>
+				  </td>
+				</tr>
+				<tr class="hover:bg-slate-50/50">
+				  <td class="p-1 border border-slate-200 w-[30%]">
+					<div class="flex justify-between items-center whitespace-nowrap">
+					  <span class="font-bold text-slate-700">• prince <span class="text-blue-500 font-black">♂</span> / princess <span class="text-pink-400 font-black">♀</span></span>
+					</div>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[20%] text-center">
+					<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded text-[9px] font-bold">王子/公主</span>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[30%]">
+					<div class="flex justify-between items-center whitespace-nowrap">
+					  <span class="font-bold text-slate-700">• host <span class="text-blue-500 font-black">♂</span> / hostess <span class="text-pink-400 font-black">♀</span></span>
+					</div>
+				  </td>
+				  <td class="p-1 border border-slate-200 w-[20%] text-center">
+					<span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-1.5 py-0.2 rounded text-[9px] font-bold">男/女主人</span>
+				  </td>
+				</tr>
+			  </tbody>
+			</table>
+		  </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-4">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 14</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 15 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Section G: Family Members 延伸 (已將圖片5.png完整移動到單字卡網格表的正下方紅框處) -->
+      <section class="card-block">
+        <h3 class="text-xl font-bold text-emerald-800 mb-3 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-6 h-6 rounded-full inline-flex items-center justify-center mr-2 text-xs">5</span>
+          家庭成員進階關係詞 (Family Members)
+        </h3>
+        
+        <!-- 全寬詞彙卡網格 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs text-slate-700 mb-6">
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>spouse</b> (配偶)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>sibling</b> (手足兄弟姊妹)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>parent</b> (雙親之一)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>uncle / aunt</b> (叔伯舅/姑姨)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>cousin</b> (堂表兄弟姊妹)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>nephew / niece</b> (姪子外甥/姪女)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>great-grandfather</b> (曾祖父)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>father-in-law</b> (岳父/公公)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>stepmother</b> (繼母/繼母關係)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>half-sister</b> (同父異母/同母異父姐妹)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>adopted child</b> (領養的孩子)</div>
+          <div class="p-2.5 bg-slate-50 border border-slate-100 rounded-lg"><b>adoptive parents</b> (養父母)</div>
+        </div>
+
+        <!-- 圖片5.png (精準移動至下方紅框位置，大圖居中呈現，移除多餘文字標籤) -->
+        <div class="border-2 border-dashed border-slate-300 bg-white rounded-xl p-4 flex items-center justify-center">
+          <img src="./圖片5.png" alt="Family Members Chart" class="object-contain max-h-[280px]" onerror="handleImageError(this)">
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 15</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 16 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Section H: School Levels 學校層級 -->
+      <section class="card-block">
+        <h3 class="text-xl font-bold text-emerald-800 mb-3 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-6 h-6 rounded-full inline-flex items-center justify-center mr-2 text-xs">6</span>
+          學制層級對比表 (School Levels)
+        </h3>
+        <div class="overflow-x-auto text-xs">
+          <table class="w-full border-collapse border border-slate-300 text-left font-medium">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-center">
+                <th class="p-2 border border-slate-300">階段</th>
+                <th class="p-2 border border-slate-300">美式英語常用稱呼</th>
+                <th class="p-2 border border-slate-300">英式/通用英語稱呼</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-2 border border-slate-300 bg-slate-50 font-bold text-center">幼兒園階段</td>
+                <td class="p-2 border border-slate-300">Pre-school / Kindergarten</td>
+                <td class="p-2 border border-slate-300">Nursery / Kindergarten</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 bg-slate-50 font-bold text-center">小學階段</td>
+                <td class="p-2 border border-slate-300">Elementary School</td>
+                <td class="p-2 border border-slate-300">Primary School</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 bg-slate-50 font-bold text-center">中學階段 (國中)</td>
+                <td class="p-2 border border-slate-300">Middle School / Junior High</td>
+                <td class="p-2 border border-slate-300">Secondary School</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 bg-slate-50 font-bold text-center">高中階段</td>
+                <td class="p-2 border border-slate-300">High School / Senior High</td>
+                <td class="p-2 border border-slate-300">Secondary School / College</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 bg-slate-50 font-bold text-center">高等教育 (大學)</td>
+                <td class="p-2 border border-slate-300">College / University</td>
+                <td class="p-2 border border-slate-300">University</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 bg-slate-50 font-bold text-center">職業學校</td>
+                <td colspan="2" class="p-2 border border-slate-300 text-center text-blue-700 font-bold">Vocational School</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section I: 所有格細節 -->
+      <section class="card-block">
+        <h3 class="text-xl font-bold text-emerald-800 mb-3 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-6 h-6 rounded-full inline-flex items-center justify-center mr-2 text-xs">7</span>
+          英語所有格細節規範 (Possessives)
+        </h3>
+        <ul class="space-y-2 text-xs text-slate-700 pl-4 list-decimal">
+          <li><b>通則 (無生命)：</b> 使用 <span class="font-bold text-blue-800">A of B</span> (指 B 的 A)。例：The cover of the book.</li>
+          <li><b>有生命主體：</b> 可簡化為 <span class="font-bold text-blue-800">B’s A</span>。例：The boy’s toy.</li>
+          <li><b>無生命但「地方、時間」可用 's：</b> 例：<i>Taipei’s weather</i> (台北的天氣)、<i>today’s menu</i> (今天的菜單)。</li>
+          <li>
+            <b>【共同所有】 vs. 【個別所有】：</b><br>
+            - <span class="font-bold text-indigo-700">Tom and Hans’ father:</span> 共同的爸爸（父親為同一人）。<br>
+            - <span class="font-bold text-indigo-700">Tom’s and Hans’ fathers:</span> 個別的爸爸（父親非同一人）。
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 16</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 17 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Section J: 5W1H + Which -->
+      <section class="card-block">
+        <h3 class="text-2xl font-bold text-emerald-800 mb-4 flex items-center">
+          <span class="bg-emerald-100 text-emerald-800 w-8 h-8 rounded-full inline-flex items-center justify-center mr-3 text-base">F</span>
+          疑問詞與同位語句型
+        </h3>
+        
+        <h4 class="text-lg font-bold text-emerald-700 mb-3">1. 5W1H 疑問詞與 Which 範疇指代</h4>
+        <div class="overflow-x-auto mb-4">
+          <table class="w-full border-collapse border border-slate-300 text-left text-xs font-medium">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-center">
+                <th class="p-2 border border-slate-300 w-1/4">疑問詞</th>
+                <th class="p-2 border border-slate-300 w-2/4">問法範疇與中文說明</th>
+                <th class="p-2 border border-slate-300 w-1/4">口語速配詞</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-800 text-center">What</td>
+                <td class="p-2 border border-slate-300">問事物（非人）</td>
+                <td class="p-2 border border-slate-300 text-center">什麼 / 啥</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-800 text-center">Who</td>
+                <td class="p-2 border border-slate-300">問人</td>
+                <td class="p-2 border border-slate-300 text-center">誰</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-800 text-center">Where</td>
+                <td class="p-2 border border-slate-300">問地點 / 地方</td>
+                <td class="p-2 border border-slate-300 text-center">在哪</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-800 text-center">When</td>
+                <td class="p-2 border border-slate-300">問時間 / 時機</td>
+                <td class="p-2 border border-slate-300 text-center">何時</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-800 text-center">Why</td>
+                <td class="p-2 border border-slate-300">問理由 / 原因</td>
+                <td class="p-2 border border-slate-300 text-center">為什麼</td>
+              </tr>
+              <tr>
+                <td class="p-2 border border-slate-300 font-bold text-blue-800 text-center">How</td>
+                <td class="p-2 border border-slate-300">問方式、手段與程度</td>
+                <td class="p-2 border border-slate-300 text-center">如何 / 多麼</td>
+              </tr>
+              <tr class="bg-blue-50/40">
+                <td class="p-2 border border-slate-300 font-bold text-emerald-800 text-center">Which</td>
+                <td class="p-2 border border-slate-300">問<b>限定範圍</b>內的選擇</td>
+                <td class="p-2 border border-slate-300 text-center text-emerald-800 font-bold">哪個</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-xs flex justify-between gap-4">
+          <div class="w-1/2">
+            <span class="font-bold text-emerald-900 block mb-1">💡 What 的用法（無限制範疇）：</span>
+            <p class="text-slate-700"><i>"What do you want for lunch?"</i></p>
+            <p class="text-slate-500 mt-0.5">➔ 沒範圍，你想吃什麼都可以自己發揮。</p>
+          </div>
+          <div class="w-1/2 border-l border-emerald-200 pl-4">
+            <span class="font-bold text-emerald-900 block mb-1">💡 Which 的用法（限定範疇）：</span>
+            <p class="text-slate-700"><i>"Which do you want for lunch?"</i></p>
+            <p class="text-slate-500 mt-0.5">➔ 有限定範圍/選項可以挑選 (如菜單)。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section K: Appositive 同位語 -->
+      <section class="card-block">
+        <h4 class="text-lg font-bold text-emerald-700 mb-2 flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+          2. Appositive 同位語句型簡化
+        </h4>
+        <p class="text-slate-600 text-xs mb-3">當兩個句子的指代對象完全一致時，可以用「逗號」做同位語簡化：</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <p class="text-slate-500">She is my sister. + She is Sally.</p>
+            <p class="text-blue-700 font-bold mt-1">➔ She's my sister, Sally.</p>
+          </div>
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <p class="text-slate-500">My brother is a teacher. + Ken is my brother.</p>
+            <p class="text-blue-700 font-bold mt-1">➔ My brother, Ken, is a teacher.</p>
+          </div>
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <p class="text-slate-500">Where is my pet cat? + My cat's name is Kuro.</p>
+            <p class="text-blue-700 font-bold mt-1">➔ Where is my pet cat, <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="Kuro"></span>?</p>
+          </div>
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <p class="text-slate-500">Thomas is our teacher. + Our teacher is over there.</p>
+            <p class="text-blue-700 font-bold mt-1">➔ Our teacher, <span class="blank w-24 text-red-600 font-hand text-sm" data-answer="Thomas"></span>, is over there.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 17</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 18 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Extended Reading -->
+      <section class="card-block">
+        <h3 class="text-2xl font-black text-gray-800 mb-4 border-b-2 border-gray-200 pb-2">Extended Reading (課外閱讀與測驗)</h3>
+        
+        <div class="bg-yellow-50 rounded-xl p-6 border border-yellow-200 shadow-sm mb-6 text-sm leading-relaxed text-slate-800">
+          <p class="mb-3 font-semibold text-slate-900">✏️ Welcome to the new stage of your life!</p>
+          <p class="indent-6 mb-3">
+            You must be nervous to become a junior high student, aren't you? Especially when you enter your junior high school, totally different surroundings and mostly first-time-met classmates may be a bit scary, huh? No need to worry or feel uncomfortable; preparing a nice and short self-introduction will help you a lot!
+          </p>
+          <p class="indent-6">
+            A self-introduction is a short speech you want to share with people for the first time. Surely, you should let them know your name first, and then talk more about yourself. For example, you can share your interests and hobbies. By doing so, you are likely to make new friends with shared topics. Besides, telling people what you like or don't like can also be a good conversation opener.
+          </p>
+        </div>
+
+        <!-- 選擇測驗題 -->
+        <div class="space-y-5 text-xs text-slate-800">
+          <!-- Q1 -->
+          <div>
+            <span class="font-bold text-sm text-emerald-800 block mb-1">1. What is the main purpose of the first paragraph?</span>
+            <ol class="list-[upper-alpha] pl-6 space-y-1 font-medium">
+              <li>To teach students how to score high grades in junior high school.</li>
+              <li>To introduce the writer’s own hobbies and interests.</li>
+              <li>To encourage new junior high students and give advice on making friends. <span class="translation hidden text-red-600 text-xs font-hand ml-2">(Correct Answer: C)</span></li>
+              <li>To show that junior high school is a very scary place for everyone.</li>
+            </ol>
+          </div>
+
+          <!-- Q2 -->
+          <div>
+            <span class="font-bold text-sm text-emerald-800 block mb-1">2. What does the word "topics" in the second paragraph most likely mean?</span>
+            <ol class="list-[upper-alpha] pl-6 space-y-1 font-medium">
+              <li>Subjects that people talk or write about. <span class="translation hidden text-red-600 text-xs font-hand ml-2">(Correct Answer: A)</span></li>
+              <li>The names of different junior high schools.</li>
+              <li>Rules that students must follow in class.</li>
+              <li>Different kinds of sports that teenagers play.</li>
+            </ol>
+          </div>
+
+          <!-- Q3 -->
+          <div>
+            <span class="font-bold text-sm text-emerald-800 block mb-1">3. What can we infer from this article?</span>
+            <ol class="list-[upper-alpha] pl-6 space-y-1 font-medium">
+              <li>Sharing your likes and dislikes can help start a conversation with others. <span class="translation hidden text-red-600 text-xs font-hand ml-2">(Correct Answer: A)</span></li>
+              <li>You will never make any friends if you don't prepare a self-introduction.</li>
+              <li>Junior high students don't need to study if they have good hobbies.</li>
+              <li>Most classmates in junior high school already know each other very well.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 18</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== PAGE 19 ==================== -->
+  <div class="page-sheet">
+    <div class="watermark">SURPASS</div>
+    
+    <header class="border-b-4 border-emerald-600 pb-4 mb-6">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">School Curriculum · Book 1 Lesson 1</span>
+          <h1 class="text-4xl font-black text-slate-900 mt-1">Review - Elementary Level</h1>
+        </div>
+        <span class="text-xs text-slate-400">Surpass 超越講義</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 flex-grow">
+      <!-- Writing Exercise -->
+      <section class="card-block">
+        <h3 class="text-2xl font-black text-gray-800 mb-4 border-b-2 border-gray-200 pb-2 flex items-center">
+          <svg class="w-8 h-8 mr-2 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+          Writing Exercise (英文寫作大挑戰)
+        </h3>
+        
+        <!-- 範文框 -->
+        <div class="bg-blue-50/50 rounded-xl p-5 border border-blue-100 mb-6 text-xs text-slate-700 leading-relaxed">
+          <span class="font-bold text-blue-900 block mb-2">⭐ David 的自我介紹優美範文（供寫作臨摹）：</span>
+          <p class="indent-6">
+            Hello, everyone! My name is David. I live in a family of six, including my grandparents, my parents, my older sister, and me! My grandparents love traveling, so they go out with their older friends once a month. My father is a businessman, and he is always very busy. My mother is a homemaker, and her cooking is delicious. My sister is five years older than me, and we are both students. I am 12 and a seventh grader. My hobbies are playing video games and watching films. Nice to meet you!
+          </p>
+        </div>
+
+        <!-- 寫作引導引言與大框格 -->
+        <div class="border border-slate-300 rounded-xl p-6 bg-white space-y-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+            <span class="font-bold text-slate-800 text-sm">📝 課堂挑戰：請模仿範文寫一篇 50 字左右的自我介紹</span>
+            <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-bold">50-Word Essay</span>
+          </div>
+
+          <!-- A4 紙張作文手寫網格線 -->
+          <div class="space-y-6 pt-2">
+            <div class="border-b border-slate-300 h-8 flex items-end text-slate-400 text-[10px]">1</div>
+            <div class="border-b border-slate-300 h-8 flex items-end text-slate-400 text-[10px]">2</div>
+            <div class="border-b border-slate-300 h-8 flex items-end text-slate-400 text-[10px]">3</div>
+            <div class="border-b border-slate-300 h-8 flex items-end text-slate-400 text-[10px]">4</div>
+            <div class="border-b border-slate-300 h-8 flex items-end text-slate-400 text-[10px]">5</div>
+            <div class="border-b border-slate-300 h-8 flex items-end text-slate-400 text-[10px]">6</div>
+            <div class="border-b border-slate-300 h-8 flex items-end text-slate-400 text-[10px]">7</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400 flex justify-between items-center mt-6">
+      <span>揚才入森，淬語求眞 · Foster Talent, Forge Brilliance</span>
+      <span class="font-bold text-slate-500">Page 19</span>
+    </footer>
+  </div>
+
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * 全局圖片加載出錯處理（去除了蠢重的手工文字標籤，自動生成高質感精簡預留樣式）
+     * @param {HTMLImageElement} img
+     */
+    function handleImageError(img) {
+      const placeholder = document.createElement('div');
+      placeholder.className = "w-full h-full min-h-[90px] bg-slate-50 rounded-lg flex flex-col items-center justify-center text-slate-300 p-4 border border-dashed border-slate-200 transition-all duration-300";
+      placeholder.innerHTML = `
+        <svg class="w-8 h-8 text-slate-300 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      `;
+      if (img.parentNode) {
+        img.parentNode.replaceChild(placeholder, img);
+      }
+    }
+
+    /**
+     * 切換學生版與教師解答版
+     * @param {'student'|'teacher'} mode
+     */
+    function toggleMode(mode) {
+      const isTeacher = mode === 'teacher';
+      
+      // 1. 填空底線數據加載
+      document.querySelectorAll('[data-answer]').forEach(el => {
+        if (el.tagName === 'SPAN' && el.classList.contains('blank')) {
+          if (isTeacher) {
+            el.innerText = el.getAttribute('data-answer');
+            el.classList.add('text-red-600', 'font-hand', 'border-b', 'border-red-300', 'px-1', 'text-xl');
+            el.classList.remove('border-slate-400');
+          } else {
+            el.innerText = '';
+            el.classList.remove('text-red-600', 'font-hand', 'border-b', 'border-red-300', 'px-1', 'text-xl');
+            el.classList.add('border-slate-400');
+          }
+        }
+      });
+      
+      // 2. 課文中文翻譯顯示控制
+      document.querySelectorAll('.translation').forEach(el => {
+        if (isTeacher) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // 3. 按鈕激活狀態切換
+      const btnStudent = document.getElementById('btn-student');
+      const btnTeacher = document.getElementById('btn-teacher');
+      if (isTeacher) {
+        btnTeacher.classList.add('bg-emerald-500', 'text-white', 'shadow-sm');
+        btnTeacher.classList.remove('text-slate-400');
+        btnStudent.classList.remove('bg-emerald-500', 'text-white', 'shadow-sm');
+        btnStudent.classList.add('text-slate-400');
+      } else {
+        btnStudent.classList.add('bg-emerald-500', 'text-white', 'shadow-sm');
+        btnStudent.classList.remove('text-slate-400');
+        btnTeacher.classList.remove('bg-emerald-500', 'text-white', 'shadow-sm');
+        btnTeacher.classList.add('text-slate-400');
+      }
+
+      // 4. 重算 MathJax 渲染
+      if (typeof MathJax !== 'undefined' && MathJax.typeset) {
+        MathJax.typesetPromise();
+      }
+    }
+
+    // 初始化默認加載學生模式
+    window.onload = function() {
+      toggleMode('student');
+    };
+  </script>
+</body>
+</html>
